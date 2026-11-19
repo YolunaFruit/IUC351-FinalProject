@@ -1,0 +1,317 @@
+{
+  "cost_mode": "travel_time",
+  "cost_unit": "seconds",
+  "location_order": [
+    "depot",
+    "campus",
+    "mall",
+    "restaurant"
+  ],
+  "cost_matrix": [
+    [
+      0,
+      206.571,
+      306,
+      164.571
+    ],
+    [
+      224.571,
+      0,
+      224,
+      144
+    ],
+    [
+      352,
+      224,
+      0,
+      315
+    ],
+    [
+      174.857,
+      144,
+      315,
+      0
+    ]
+  ],
+  "path_lookup": {
+    "depot->depot": {
+      "status": "success",
+      "path_nodes": [
+        "n0"
+      ],
+      "path_edges": [],
+      "travel_time_s": 0,
+      "distance_m": 0,
+      "nodes_expanded": 0,
+      "runtime_ms": 0
+    },
+    "depot->campus": {
+      "status": "success",
+      "path_nodes": [
+        "n0",
+        "n1",
+        "n2",
+        "n3"
+      ],
+      "path_edges": [
+        [
+          "n0",
+          "n1"
+        ],
+        [
+          "n1",
+          "n2"
+        ],
+        [
+          "n2",
+          "n3"
+        ]
+      ],
+      "travel_time_s": 206.571,
+      "distance_m": 2000,
+      "nodes_expanded": 4,
+      "runtime_ms": 0
+    },
+    "depot->mall": {
+      "status": "success",
+      "path_nodes": [
+        "n0",
+        "n1",
+        "n4"
+      ],
+      "path_edges": [
+        [
+          "n0",
+          "n1"
+        ],
+        [
+          "n1",
+          "n4"
+        ]
+      ],
+      "travel_time_s": 306,
+      "distance_m": 4100,
+      "nodes_expanded": 5,
+      "runtime_ms": 0
+    },
+    "depot->restaurant": {
+      "status": "success",
+      "path_nodes": [
+        "n0",
+        "n5"
+      ],
+      "path_edges": [
+        [
+          "n0",
+          "n5"
+        ]
+      ],
+      "travel_time_s": 164.571,
+      "distance_m": 1600,
+      "nodes_expanded": 3,
+      "runtime_ms": 0
+    },
+    "campus->depot": {
+      "status": "success",
+      "path_nodes": [
+        "n3",
+        "n2",
+        "n1",
+        "n0"
+      ],
+      "path_edges": [
+        [
+          "n3",
+          "n2"
+        ],
+        [
+          "n2",
+          "n1"
+        ],
+        [
+          "n1",
+          "n0"
+        ]
+      ],
+      "travel_time_s": 224.571,
+      "distance_m": 2100,
+      "nodes_expanded": 5,
+      "runtime_ms": 0
+    },
+    "campus->campus": {
+      "status": "success",
+      "path_nodes": [
+        "n3"
+      ],
+      "path_edges": [],
+      "travel_time_s": 0,
+      "distance_m": 0,
+      "nodes_expanded": 0,
+      "runtime_ms": 0
+    },
+    "campus->mall": {
+      "status": "success",
+      "path_nodes": [
+        "n3",
+        "n4"
+      ],
+      "path_edges": [
+        [
+          "n3",
+          "n4"
+        ]
+      ],
+      "travel_time_s": 224,
+      "distance_m": 2800,
+      "nodes_expanded": 4,
+      "runtime_ms": 0
+    },
+    "campus->restaurant": {
+      "status": "success",
+      "path_nodes": [
+        "n3",
+        "n5"
+      ],
+      "path_edges": [
+        [
+          "n3",
+          "n5"
+        ]
+      ],
+      "travel_time_s": 144,
+      "distance_m": 1200,
+      "nodes_expanded": 2,
+      "runtime_ms": 0
+    },
+    "mall->depot": {
+      "status": "success",
+      "path_nodes": [
+        "n4",
+        "n1",
+        "n0"
+      ],
+      "path_edges": [
+        [
+          "n4",
+          "n1"
+        ],
+        [
+          "n1",
+          "n0"
+        ]
+      ],
+      "travel_time_s": 352,
+      "distance_m": 4200,
+      "nodes_expanded": 5,
+      "runtime_ms": 0
+    },
+    "mall->campus": {
+      "status": "success",
+      "path_nodes": [
+        "n4",
+        "n3"
+      ],
+      "path_edges": [
+        [
+          "n4",
+          "n3"
+        ]
+      ],
+      "travel_time_s": 224,
+      "distance_m": 2800,
+      "nodes_expanded": 1,
+      "runtime_ms": 0
+    },
+    "mall->mall": {
+      "status": "success",
+      "path_nodes": [
+        "n4"
+      ],
+      "path_edges": [],
+      "travel_time_s": 0,
+      "distance_m": 0,
+      "nodes_expanded": 0,
+      "runtime_ms": 0
+    },
+    "mall->restaurant": {
+      "status": "success",
+      "path_nodes": [
+        "n4",
+        "n5"
+      ],
+      "path_edges": [
+        [
+          "n4",
+          "n5"
+        ]
+      ],
+      "travel_time_s": 315,
+      "distance_m": 3500,
+      "nodes_expanded": 3,
+      "runtime_ms": 0
+    },
+    "restaurant->depot": {
+      "status": "success",
+      "path_nodes": [
+        "n5",
+        "n0"
+      ],
+      "path_edges": [
+        [
+          "n5",
+          "n0"
+        ]
+      ],
+      "travel_time_s": 174.857,
+      "distance_m": 1700,
+      "nodes_expanded": 2,
+      "runtime_ms": 0
+    },
+    "restaurant->campus": {
+      "status": "success",
+      "path_nodes": [
+        "n5",
+        "n3"
+      ],
+      "path_edges": [
+        [
+          "n5",
+          "n3"
+        ]
+      ],
+      "travel_time_s": 144,
+      "distance_m": 1200,
+      "nodes_expanded": 1,
+      "runtime_ms": 0
+    },
+    "restaurant->mall": {
+      "status": "success",
+      "path_nodes": [
+        "n5",
+        "n4"
+      ],
+      "path_edges": [
+        [
+          "n5",
+          "n4"
+        ]
+      ],
+      "travel_time_s": 315,
+      "distance_m": 3500,
+      "nodes_expanded": 5,
+      "runtime_ms": 0
+    },
+    "restaurant->restaurant": {
+      "status": "success",
+      "path_nodes": [
+        "n5"
+      ],
+      "path_edges": [],
+      "travel_time_s": 0,
+      "distance_m": 0,
+      "nodes_expanded": 0,
+      "runtime_ms": 0
+    }
+  }
+}
+
