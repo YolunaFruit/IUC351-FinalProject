@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from route_optimizer import RoadGraph, astar_search, build_handoff, write_handoff_json
+from route_optimizer import astar_search, build_graph, build_handoff, write_handoff_json
 from route_optimizer.sample_data import (
     DYNAMIC_CONDITIONS,
     EDGES,
@@ -22,8 +22,8 @@ def describe(label, result):
 
 
 def main():
-    normal_graph = RoadGraph(NODES, EDGES, NORMAL_CONDITIONS)
-    changed_graph = RoadGraph(NODES, EDGES, DYNAMIC_CONDITIONS)
+    normal_graph = build_graph(NODES, EDGES, NORMAL_CONDITIONS)
+    changed_graph = build_graph(NODES, EDGES, DYNAMIC_CONDITIONS)
 
     normal_route = astar_search(normal_graph, "n0", "n3")
     changed_route = astar_search(changed_graph, "n0", "n3")
