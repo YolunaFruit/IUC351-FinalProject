@@ -1,134 +1,84 @@
-# Joshua's November 19 A* Prototype
+# IUC351 Final Project — Delivery Route Optimizer
 
-This folder completes Joshua's November 19 milestone from the proposal:
+## Project description
 
-- a small standardized directed road graph;
-- a from-scratch A* implementation;
-- road closure and congestion support;
-- directed pairwise cost-matrix generation;
-- the path lookup and JSON handoff that Jerrod can consume; and
-- automated tests using only Python's standard library.
+Our project is a delivery route optimizer for Bloomington, Indiana. A user will provide a starting location and several delivery stops. The program will:
 
-The sample coordinates, place labels, roads, and travel times are a **test fixture**, not verified Bloomington road data. Replacing this fixture with OpenStreetMap data is the next milestone.
+1. find a road path between each pair of locations;
+2. estimate the travel time for each path;
+3. choose an efficient order for visiting the stops; and
+4. recalculate the route when a road closes or traffic conditions change.
 
-## Run it
+We are currently using a small example graph while we prepare real Bloomington road data. The main goal is to understand and implement the algorithms ourselves instead of using a library to solve the routing problem for us.
 
-Use Python 3.10 or later from this folder:
+## Team
+
+- **Joshua Park:** road data, A* pathfinding, and the travel-time matrix
+- **Jerrod Kell:** delivery ordering with Nearest Neighbor and 2-opt
+- **Both:** integration, testing, evaluation, and documentation
+
+## Progress
+
+### November 12
+
+- Selected the Delivery Route Optimizer project.
+- Divided the project into pathfinding and delivery-order sections.
+- Decided to use Python and a directed, weighted road graph.
+- Agreed that Joshua's section will give Jerrod a location list, cost matrix, and saved paths.
+- Chose travel time as the main route cost.
+- Planned to simulate road closures and traffic instead of relying on a live traffic service.
+
+### November 12–19
+
+- Created a small example road graph for testing.
+- Added directed roads so travel from A to B can differ from B to A.
+- Implemented an A* pathfinding prototype.
+- Added travel-time and distance calculations.
+- Added road closures and traffic multipliers.
+- Generated travel costs between every delivery location.
+- Created a JSON handoff file for Jerrod's optimization code.
+- Added tests for normal routes, changed road conditions, directed costs, and unreachable locations.
+
+The current data is only an example. It is not verified Bloomington street data.
+
+## Next goals
+
+### By December 3
+
+- Replace the example graph with real Bloomington data from OpenStreetMap.
+- Connect Jerrod's Nearest Neighbor and 2-opt code to the cost matrix.
+- Recalculate paths after closures or congestion changes.
+- Produce a complete multi-stop route.
+
+### By December 10
+
+- Compare A* with Dijkstra's algorithm.
+- Compare Nearest Neighbor with Nearest Neighbor plus 2-opt.
+- Run test scenarios and record results.
+- Finish the README, report, and demonstration.
+
+## Project files
+
+- `demo.py`: runs the current example
+- `route_optimizer/astar.py`: A* and road-graph code
+- `route_optimizer/handoff.py`: creates the cost matrix and JSON handoff
+- `route_optimizer/sample_data.py`: temporary example road data
+- `tests/test_astar.py`: automated tests
+- `data/README.md`: explanation of the data formats
+- `jerrod_handoff_sample.json`: example output for the delivery-order code
+- `docs/NOV19_CHECKIN.md`: November 19 progress notes
+
+## Running the current prototype
+
+Python 3.10 or later is recommended.
 
 ```powershell
 python demo.py
 python -m unittest discover -s tests -v
 ```
 
-`demo.py` writes `jerrod_handoff_sample.json` beside the script.
+The current prototype uses only Python's standard library.
 
-## Joshua's input format
+## AI assistance
 
-### `nodes`
-
-Each node is a dictionary:
-
-```python
-{
-    "node_id": "n0",
-    "latitude": 39.1650,
-    "longitude": -86.5350,
-}
-```
-
-### `edges`
-
-Each list item is one directed road edge:
-
-```python
-{
-    "from_node": "n0",
-    "to_node": "n1",
-    "distance_m": 600.0,
-    "speed_kph": 40.0,
-    "base_time_s": 54.0,
-    "one_way": False,
-}
-```
-
-For an ordinary two-way road, the input should contain two directed edges. They may have different distances, speeds, or travel times. A one-way road contains only its permitted direction.
-
-### `locations`
-
-Locations map human-readable stops to graph nodes:
-
-```python
-{
-    "location_id": "depot",
-    "name": "Sample Delivery Depot",
-    "node_id": "n0",
-    "location_type": "depot",
-}
-```
-
-### `conditions`
-
-Conditions override a particular directed edge:
-
-```python
-{
-    "from_node": "n1",
-    "to_node": "n2",
-    "status": "closed",
-    "traffic_multiplier": 1.0,
-}
-```
-
-An unspecified edge defaults to `open` with multiplier `1.0`. A congested edge stays open but uses a multiplier greater than `1.0`.
-
-## A* output
-
-`astar_search(graph, start_node, goal_node)` returns:
-
-```python
-{
-    "status": "success",
-    "path_nodes": ["n0", "n1", "n2", "n3"],
-    "path_edges": [["n0", "n1"], ["n1", "n2"], ["n2", "n3"]],
-    "travel_time_s": 206.571,
-    "distance_m": 2000.0,
-    "nodes_expanded": 3,
-    "runtime_ms": 0.1,
-}
-```
-
-For an unreachable destination, `status` is `unreachable`, the path lists are empty, and travel time and distance are `None`.
-
-## Handoff to Jerrod
-
-`build_handoff(...)` produces:
-
-- `location_order`: defines the row and column meaning of the matrix;
-- `cost_matrix`: directed pairwise travel costs;
-- `path_lookup`: the full A* result for every ordered location pair;
-- `cost_mode` and `cost_unit`: remove ambiguity about what the numbers mean.
-
-Example matrix lookup:
-
-```python
-from_index = handoff["location_order"].index("depot")
-to_index = handoff["location_order"].index("campus")
-seconds = handoff["cost_matrix"][from_index][to_index]
-path = handoff["path_lookup"]["depot->campus"]
-```
-
-The internal Python matrix uses `math.inf` for an unreachable pair. Strict JSON does not support infinity, so `write_handoff_json` converts that cell to `null`. Jerrod's code must treat `null` as unreachable rather than as a zero-cost trip.
-
-## What to explain at the November 19 meeting
-
-1. Roads are directed edges, so travel from A to B may differ from B to A.
-2. A* ranks candidates with `f(n) = g(n) + h(n)`.
-3. The time heuristic is straight-line distance divided by the fastest allowed graph speed.
-4. Closures remove an edge from consideration; traffic multiplies its travel time.
-5. Jerrod does not need the road graph to optimize delivery order. He receives a stable location order, cost matrix, and path lookup.
-6. The sample data lets both people work independently until the real Bloomington data is ready.
-
-## Next step for the December 3 milestone
-
-Replace `sample_data.py` with an importer that creates the same four structures from real OpenStreetMap data. The A* and handoff modules should not need to change if the data contract remains stable.
-
+AI tools may be used as assistants for planning, explanations, code suggestions, and debugging. The team is responsible for reviewing the work, understanding the algorithms, testing the code, and explaining the final project.
