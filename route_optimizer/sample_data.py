@@ -19,8 +19,15 @@ NODES = [
 ]
 
 
+# Method Description:
+#   Creates one directed road edge and calculates its normal travel time.
+# Gets:
+#   Starting node, ending node, distance, speed, and optional one-way value.
+# Inputs:
+#   from_node, to_node, distance_m, speed_kph, one_way
+# Outputs:
+#   An edge dictionary used in the EDGES list.
 def _edge(from_node, to_node, distance_m, speed_kph, one_way=False):
-    """Create one directed edge and calculate its free-flow travel time."""
     base_time_s = distance_m / (speed_kph * 1000.0 / 3600.0)
     return {
         "from_node": from_node,

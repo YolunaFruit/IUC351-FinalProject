@@ -13,6 +13,14 @@ import json
 from .astar import astar_search
 
 
+# Method Description:
+#   Runs A* between every pair of locations and prepares Jerrod's data.
+# Gets:
+#   The road graph, delivery-location list, and optional cost mode.
+# Inputs:
+#   graph, locations, cost_mode
+# Outputs:
+#   A dictionary containing the location order, cost matrix, and saved paths.
 def build_handoff(graph, locations, cost_mode="travel_time"):
     location_order = [location["location_id"] for location in locations]
     location_nodes = {
@@ -52,6 +60,14 @@ def build_handoff(graph, locations, cost_mode="travel_time"):
     }
 
 
+# Method Description:
+#   Saves the completed handoff dictionary as a JSON file.
+# Gets:
+#   The handoff dictionary and the desired file path.
+# Inputs:
+#   handoff, output_path
+# Outputs:
+#   Creates a JSON file; it does not return a value.
 def write_handoff_json(handoff, output_path):
     with open(output_path, "w", encoding="utf-8") as output_file:
         json.dump(handoff, output_file, indent=2)

@@ -14,8 +14,15 @@ import math
 import time
 
 
+# Method Description:
+#   Converts the road-data lists into a graph that A* can search.
+# Gets:
+#   Lists of nodes, directed edges, and optional road conditions.
+# Inputs:
+#   nodes, edges, conditions
+# Outputs:
+#   A graph dictionary containing the nodes, neighboring edges, and fastest speed.
 def build_graph(nodes, edges, conditions=None):
-    """Turn the node and edge lists into a graph that A* can use."""
     node_lookup = {node["node_id"]: node for node in nodes}
     adjacency = {node_id: [] for node_id in node_lookup}
 
@@ -43,13 +50,28 @@ def build_graph(nodes, edges, conditions=None):
     }
 
 
+# Method Description:
+#   Estimates the straight-line distance between two coordinates.
+# Gets:
+#   Two node dictionaries containing latitude and longitude.
+# Inputs:
+#   node_a, node_b
+# Outputs:
+#   Estimated distance in meters as a number.
 def straight_line_distance(node_a, node_b):
-    """Estimate straight-line distance in meters around Bloomington."""
     north_south = (node_a["latitude"] - node_b["latitude"]) * 111_000
     east_west = (node_a["longitude"] - node_b["longitude"]) * 85_000
     return math.hypot(north_south, east_west)
 
 
+# Method Description:
+#   Estimates the remaining cost from the current node to the goal.
+# Gets:
+#   The graph, current node ID, goal node ID, and selected cost mode.
+# Inputs:
+#   graph, current, goal, cost_mode
+# Outputs:
+#   Estimated remaining distance or travel time.
 def heuristic(graph, current, goal, cost_mode):
     distance = straight_line_distance(
         graph["nodes"][current], graph["nodes"][goal]
@@ -59,14 +81,29 @@ def heuristic(graph, current, goal, cost_mode):
     return distance / graph["fastest_speed_mps"]
 
 
+# Method Description:
+#   Finds the cost of traveling across one road edge.
+# Gets:
+#   One edge dictionary and the selected cost mode.
+# Inputs:
+#   edge, cost_mode
+# Outputs:
+#   Edge distance or traffic-adjusted travel time.
 def edge_cost(edge, cost_mode):
     if cost_mode == "distance":
         return edge["distance_m"]
     return edge["base_time_s"] * edge["traffic_multiplier"]
 
 
+# Method Description:
+#   Uses A* to find a lowest-cost path from a start node to a goal node.
+# Gets:
+#   A prepared graph, start node ID, goal node ID, and optional cost mode.
+# Inputs:
+#   graph, start, goal, cost_mode
+# Outputs:
+#   A dictionary containing the route, time, distance, expanded nodes, and runtime.
 def astar_search(graph, start, goal, cost_mode="travel_time"):
-    """Find a path and return the information needed by the project."""
     start_time = time.perf_counter()
 
     if cost_mode not in {"travel_time", "distance"}:

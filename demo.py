@@ -20,6 +20,14 @@ from route_optimizer.sample_data import (
 )
 
 
+# Method Description:
+#   Prints one pathfinding result in an easy-to-read format.
+# Gets:
+#   A label for the route and the result dictionary returned by A*.
+# Inputs:
+#   label, result
+# Outputs:
+#   Route information printed in the terminal; no returned value.
 def describe(label, result):
     print(f"\n{label}")
     print(f"  status: {result['status']}")
@@ -29,6 +37,14 @@ def describe(label, result):
     print(f"  nodes expanded: {result['nodes_expanded']}")
 
 
+# Method Description:
+#   Runs the complete example with normal and changed road conditions.
+# Gets:
+#   The example data imported from sample_data.py.
+# Inputs:
+#   None; the function uses the imported example lists.
+# Outputs:
+#   Prints route results and creates jerrod_handoff_sample.json.
 def main():
     normal_graph = build_graph(NODES, EDGES, NORMAL_CONDITIONS)
     changed_graph = build_graph(NODES, EDGES, DYNAMIC_CONDITIONS)
