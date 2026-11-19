@@ -50,13 +50,7 @@ The unequal values in opposite directions demonstrate why Jerrod must treat the 
 2. the pairwise travel-time matrix in seconds; and
 3. the complete node path and measurements for every ordered pair.
 
-Jerrod can develop Nearest Neighbor and 2-opt without reading or modifying the road graph. He only needs this handoff structure.
-
-## What to say during the meeting
-
-> I created the small standardized graph and implemented the A* component. The graph uses directed edges, so A-to-B and B-to-A can have different costs. A* returns the node path, directed edges, travel time, distance, expanded-node count, and runtime. I also generate a directed cost matrix and path lookup for Jerrod. I tested a normal route and a changed-condition route where a closure and traffic multiplier force A* to choose a different path. The next step is replacing the sample graph with real Bloomington data without changing the handoff format.
-
 ## Environment note
 
-The source is written for Python 3.10 or later and uses no third-party packages. This computer currently exposes only the Windows Store Python shortcut, not an installed Python interpreter. The route calculations and expected handoff were independently checked with the available runtime, but Python must be installed or selected in the development environment before running `demo.py` and the unit-test command.
+The source is written for Python 3.10 or later and uses no third-party packages.
 
