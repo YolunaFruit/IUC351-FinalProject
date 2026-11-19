@@ -1,7 +1,12 @@
-"""Small directed road graph used before the real Bloomington graph is ready.
+"""Store the example data used by the pathfinding program.
 
-The coordinates and place labels are only a test fixture.  The edges are not a
-claim about real Bloomington streets or travel times.
+Input:
+- none; this file temporarily stores hand-written example data
+
+Output:
+- NODES, EDGES, LOCATIONS, NORMAL_CONDITIONS, and DYNAMIC_CONDITIONS lists
+
+The coordinates and road times are examples, not verified Bloomington data.
 """
 
 NODES = [

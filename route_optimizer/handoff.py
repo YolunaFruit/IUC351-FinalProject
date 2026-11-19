@@ -1,4 +1,12 @@
-"""Create the simple data handoff that Jerrod's code will use."""
+"""Create the data that Jerrod's delivery-order code will use.
+
+Inputs:
+- the road graph, location list, and selected cost mode
+
+Output:
+- a dictionary containing the location order, cost matrix, and saved paths
+- write_handoff_json() can save that dictionary as a JSON file
+"""
 
 import json
 

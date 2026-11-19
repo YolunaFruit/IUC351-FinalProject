@@ -1,4 +1,13 @@
-"""Simple A* pathfinding for the delivery route project."""
+"""Find a road path with A*.
+
+Inputs:
+- node, edge, and condition lists are passed to build_graph()
+- a graph, start node, goal node, and cost mode are passed to astar_search()
+
+Output:
+- a dictionary containing the path, travel time, distance, search count,
+  runtime, and whether the destination was reachable
+"""
 
 import heapq
 import math

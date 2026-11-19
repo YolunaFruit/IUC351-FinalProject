@@ -1,4 +1,12 @@
-"""Run Joshua's November 19 prototype and create Jerrod's handoff JSON."""
+"""Run the example pathfinding program.
+
+Input:
+- the example nodes, roads, locations, and road conditions in sample_data.py
+
+Output:
+- normal and changed routes printed in the terminal
+- jerrod_handoff_sample.json containing the cost matrix and saved paths
+"""
 
 from pathlib import Path
 
