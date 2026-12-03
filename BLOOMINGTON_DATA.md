@@ -1,6 +1,6 @@
-# Bloomington offline road data
+# Bloomington offline demo
 
-This gzip file contains the road network and five locations used in the December 3 route demo. Unzip it into `data/bloomington_dataset.json` in the project checkout.
+Download and unpack the ZIP for this branch. Open the unpacked folder and run `python3 bloomington_demo.py`. The script reads `bloomington_dataset.json.gz` directly and writes both handoffs to its `data` folder. This offline run uses only the Python standard library.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The road dataset is available under the [Open Data Commons Open Database License (ODbL 1.0)](https://opendatacommons.org/licenses/odbl/1-0/).
 
