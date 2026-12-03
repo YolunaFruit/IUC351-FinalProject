@@ -11,6 +11,7 @@ Outputs:
 - data/bloomington_handoff_changed.json
 """
 
+import gzip
 import json
 from pathlib import Path
 
@@ -24,15 +25,16 @@ from route_optimizer.bloomington_data import (
 
 DATA_FOLDER = Path(__file__).with_name("data")
 DATASET_PATH = DATA_FOLDER / "bloomington_dataset.json"
+PACKAGED_DATASET_PATH = Path(__file__).with_name("bloomington_dataset.json.gz")
 HANDOFF_PATH = DATA_FOLDER / "bloomington_handoff.json"
 CONDITIONS_PATH = DATA_FOLDER / "bloomington_conditions.json"
 CHANGED_HANDOFF_PATH = DATA_FOLDER / "bloomington_handoff_changed.json"
 
 
 # Method Description:
-#   Loads saved Bloomington roads or downloads them if no saved file exists.
+#   Uses saved or packaged Bloomington roads, or downloads them if needed.
 # Gets:
-#   The dataset path stored above.
+#   The dataset paths stored above.
 # Inputs:
 #   None
 # Outputs:
@@ -43,6 +45,11 @@ def get_dataset():
     if DATASET_PATH.exists():
         print(f"Loading saved roads from {DATASET_PATH}")
         return load_dataset(DATASET_PATH)
+
+    if PACKAGED_DATASET_PATH.exists():
+        print(f"Loading packaged Bloomington roads from {PACKAGED_DATASET_PATH}")
+        with gzip.open(PACKAGED_DATASET_PATH, "rt", encoding="utf-8") as road_file:
+            return json.load(road_file)
 
     print("Downloading Bloomington roads from OpenStreetMap...")
     dataset = download_bloomington_dataset()
@@ -151,3 +158,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
