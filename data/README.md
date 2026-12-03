@@ -11,7 +11,7 @@ Joshua's road data is divided into four lists:
 3. `LOCATIONS` contains the depot and delivery stops.
 4. `CONDITIONS` contains temporary traffic or road closures.
 
-The current example lists are in `route_optimizer/sample_data.py`.
+The small example lists are in `route_optimizer/sample_data.py`. The real Bloomington lists are created by `route_optimizer/bloomington_data.py` and saved in `data/bloomington_dataset.json`.
 
 ## What Joshua gives Jerrod
 
@@ -72,3 +72,12 @@ If a location cannot be reached, its matrix value is `null` in the JSON file. Je
 
 The complete example is stored in `jerrod_handoff_sample.json`. Running `python demo.py` creates the file again.
 
+## Real Bloomington files
+
+Running `python bloomington_demo.py` creates these shared files:
+
+- `bloomington_handoff.json`: routes and travel times under normal conditions;
+- `bloomington_handoff_changed.json`: recalculated routes after congestion and a closure; and
+- `bloomington_conditions.json`: the condition changes used in the second handoff.
+
+Both handoff files use the same `location_order`, `cost_matrix`, and `path_lookup` structure as the sample file. Jerrod can give either cost matrix to Nearest Neighbor and 2-opt.

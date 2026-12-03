@@ -1,1 +1,14 @@
-__pycache__/\n*.py[cod]\n.venv/\nvenv/\n.env\n.pytest_cache/\n.mypy_cache/\n.ruff_cache/\n.DS_Store\n
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+cache/
+data/bloomington_dataset.json
+data/bloomington_handoff.json
+data/bloomington_handoff_changed.json
+data/bloomington_conditions.json

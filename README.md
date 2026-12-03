@@ -4,7 +4,7 @@
 
 Our project is a delivery route optimizer for Bloomington, Indiana. A user will choose a starting location and several delivery stops. The program will find paths between the locations, estimate the travel time, and choose an efficient order for completing the deliveries.
 
-We also want the program to respond when a road closes or traffic makes a road slower. We are using a small example map first. Later, we will replace it with real Bloomington road data.
+The program can also respond when a road closes or traffic makes a road slower. We first tested the idea with a small example map. The December 3 version can now download real Bloomington road data from OpenStreetMap.
 
 ## Team
 
@@ -32,16 +32,27 @@ We also want the program to respond when a road closes or traffic makes a road s
 - Created a sample JSON file for Jerrod.
 - Added basic tests.
 
-The current road data is only an example and is not verified Bloomington street data.
+At the November 19 check-in, the road data was only an example and was not verified Bloomington street data.
+
+### November 19–December 3
+
+- Added a downloader for drivable Bloomington roads.
+- Added five Bloomington depot and delivery locations.
+- Matched each location to its nearest road node.
+- Used our own A* code to calculate a route between every ordered pair.
+- Produced the location order, directed travel-time matrix, and saved paths for Jerrod.
+- Added one congestion example and one road-closure example.
+- Produced both a normal handoff and a changed-conditions handoff.
 
 ## Next goals
 
 ### By December 3
 
-- Replace the example graph with Bloomington data from OpenStreetMap.
-- Connect Jerrod's Nearest Neighbor and 2-opt code to the cost matrix.
-- Recalculate paths after traffic or road closures change.
-- Produce one complete multi-stop delivery route.
+- [x] Replace the example graph with Bloomington data from OpenStreetMap.
+- [x] Recalculate paths after traffic or road closures change.
+- [x] Produce normal and changed cost matrices for Jerrod.
+- [ ] Connect Jerrod's Nearest Neighbor and 2-opt code after it is added to this repository.
+- [ ] Produce one complete multi-stop delivery route after integration.
 
 ### By December 10
 
@@ -53,11 +64,14 @@ The current road data is only an example and is not verified Bloomington street 
 ## Files
 
 - `demo.py`: runs the example
+- `bloomington_demo.py`: downloads Bloomington roads and creates both real handoffs
 - `route_optimizer/astar.py`: builds the graph and runs A*
+- `route_optimizer/bloomington_data.py`: prepares OpenStreetMap roads and locations
 - `route_optimizer/handoff.py`: creates Jerrod's cost matrix and JSON data
 - `route_optimizer/sample_data.py`: contains the temporary example roads
 - `tests/test_astar.py`: contains basic tests
 - `data/README.md`: explains the shared data in simple terms
+- `docs/DEC03_CHECKIN.md`: lists Joshua's December 3 work
 - `jerrod_handoff_sample.json`: example data Jerrod can use
 
 ## Run the example
@@ -69,5 +83,13 @@ python demo.py
 python -m unittest discover -s tests -v
 ```
 
-The current prototype uses only Python's standard library.
+## Run the Bloomington version
 
+Python 3.10 or later is recommended.
+
+```powershell
+python -m pip install -r requirements.txt
+python bloomington_demo.py
+```
+
+The first run downloads the Bloomington roads and saves them in the `data` folder. Later runs reuse the saved road data. OSMnx is used only to download and prepare OpenStreetMap data; our own A* implementation calculates the routes.
