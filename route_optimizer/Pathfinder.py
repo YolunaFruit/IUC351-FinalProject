@@ -1,41 +1,44 @@
 import math
+import random
 
-MAX_ITERATIONS = 10000
 IMPROVEMENT_DELTA = 0.0001
+NUM_SEARCHES = 15
+KNN = 4
+DEPOT = 0
 
 class Pathfinder:
     def __init__(self, cost_table):
         self.cost_table = cost_table
     
-    def nearest_neighbor(self, depot = 0):
-        """ Greedy search traversing to the lowest cost node from any current node. """
+    def nearest_neighbor(self, k = 1):
+        """ Greedy search traversing to the lowest cost node from any current node.
+            Parameterized to select from the 'k' nearest options. """
         visited = set()
-        visited.add(depot)
-        path_acc = [depot]
-        curr = depot
+        visited.add(DEPOT)
+        path_acc = [DEPOT]
+        curr = DEPOT
         
         while (len(visited) < len(self.cost_table)):
-            min_cost = math.inf
-            next_node = None
+            neighbors = []
             for i in range(len(self.cost_table)):
                 if i in visited or self.cost_table[curr][i] is None:
                     continue
                 else:
-                    if self.cost_table[curr][i] < min_cost:
-                        min_cost = self.cost_table[curr][i]
-                        next_node = i
+                    neighbors.append((self.cost_table[curr][i], i))
             
-            if next_node is None:
+            if not neighbors:
                 return None
 
+            neighbors.sort()
+            _, next_node = random.choice(neighbors[:k])
             visited.add(next_node)                
             curr = next_node
             path_acc.append(curr)
             
-        if self.cost_table[curr][depot] is None:
+        if self.cost_table[curr][DEPOT] is None:
             return None
 
-        path_acc.append(depot)
+        path_acc.append(DEPOT)
         return path_acc
 
     def step_costs(self, path):
@@ -75,32 +78,40 @@ class Pathfinder:
     def local_search(self):
         """ Beginning with a greedy / "nearest neighbor" candidate solution, performs iterative improvement 
             via local search with neighbors defined as 2-opt variations of the candidate. """
-        candidate = self.nearest_neighbor()
-        if candidate is None:
-            return None
-        shortest_path_cost = self.total_path_cost(candidate)
-        if shortest_path_cost is None:
-            return None
-        
-        iterations = 0
-        improvement = math.inf
-        while improvement > IMPROVEMENT_DELTA and iterations < MAX_ITERATIONS:
-            improvement = 0
-            for i in range(1, len(candidate) - 2):
-                for j in range(i + 1, len(candidate) - 1):
-                    neighbor = self.two_opt_helper(candidate, i, j)
-                    neighbor_cost = self.total_path_cost(neighbor)
-                    
-                    if neighbor_cost is None:
-                        continue
-                    if shortest_path_cost - neighbor_cost > IMPROVEMENT_DELTA:
-                        iterations += 1
-                        candidate = neighbor
-                        improvement = shortest_path_cost - neighbor_cost
-                        shortest_path_cost = neighbor_cost
+        best = None
+        best_cost = math.inf
+
+        for count in range(NUM_SEARCHES + 1):
+            k = 1 if count == 0 else KNN
+            candidate = self.nearest_neighbor(k)
+            candidate_cost = self.total_path_cost(candidate)
+            if candidate_cost is None:
+                continue
+            if count == 0:
+                self.greedy_search_path = candidate
+
+            improvement = math.inf
+            while improvement > IMPROVEMENT_DELTA:
+                improvement = 0
+                for i in range(1, len(candidate) - 2):
+                    for j in range(i + 1, len(candidate) - 1):
+                        neighbor = self.two_opt_helper(candidate, i, j)
+                        neighbor_cost = self.total_path_cost(neighbor)
+                        
+                        if neighbor_cost is not None and (candidate_cost - neighbor_cost) > IMPROVEMENT_DELTA:
+                            improvement = candidate_cost - neighbor_cost
+                            candidate = neighbor
+                            candidate_cost = neighbor_cost
+                            break
+
+                    if improvement > 0:
                         break
 
-                if improvement > 0:
-                    break
-        return candidate
+            if count == 0:
+                self.init_local_search_path = candidate
+            if candidate_cost < best_cost:
+                best = candidate
+                best_cost = candidate_cost
+
+        return best
 

@@ -93,3 +93,21 @@ python bloomington_demo.py
 ```
 
 The first run downloads the Bloomington roads and saves them in the `data` folder. Later runs reuse the saved road data. OSMnx is used only to download and prepare OpenStreetMap data; our own A* implementation calculates the routes.
+
+## Run the finished application computing the route sequence optimization
+```
+python optimizer.py
+```
+
+## Command line flag to compute costs using distance rather than time
+```
+python optimizer.py -d
+```
+
+Locations are taken as input in latitude, longitude pairs followed by pressing enter with an empty location to submit the list
+Example:
+```
+Location 0: 39.34, -86.12
+Location 1: 39.56, -86.94
+Location 2: 
+```

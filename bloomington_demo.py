@@ -15,7 +15,7 @@ import gzip
 import json
 from pathlib import Path
 
-from route_optimizer import build_graph, build_handoff, write_handoff_json
+from route_optimizer import build_graph, build_handoff, write_handoff_json, Pathfinder
 from route_optimizer.bloomington_data import (
     download_bloomington_dataset,
     load_dataset,
@@ -43,15 +43,12 @@ def get_dataset():
     DATA_FOLDER.mkdir(exist_ok=True)
 
     if DATASET_PATH.exists():
-        print(f"Loading saved roads from {DATASET_PATH}")
         return load_dataset(DATASET_PATH)
 
     if PACKAGED_DATASET_PATH.exists():
-        print(f"Loading packaged Bloomington roads from {PACKAGED_DATASET_PATH}")
         with gzip.open(PACKAGED_DATASET_PATH, "rt", encoding="utf-8") as road_file:
             return json.load(road_file)
 
-    print("Downloading Bloomington roads from OpenStreetMap...")
     dataset = download_bloomington_dataset()
     save_dataset(dataset, DATASET_PATH)
     return dataset
@@ -154,6 +151,12 @@ def main():
     print(f"\nNormal handoff:  {HANDOFF_PATH}")
     print(f"Changed handoff: {CHANGED_HANDOFF_PATH}")
     print("These handoff files are ready for Jerrod's optimization code.")
+
+    for label, handoff in [("Normal", normal_handoff), ("Changed", changed_handoff)]:
+        pf = Pathfinder(handoff["cost_matrix"])
+        route = pf.local_search()
+        names = [handoff["location_order"][i] for i in route]
+        print(f"{label} optimized order ({pf.total_path_cost(route):.1f}s): {' -> '.join(names)}")
 
 
 if __name__ == "__main__":
